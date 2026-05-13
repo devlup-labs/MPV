@@ -6,6 +6,7 @@
 #include <mutex>
 #include <condition_variable>
 #include <portaudio.h>
+#include "../audio/FFTProcessor.h"
 
 using namespace std;
 
@@ -17,6 +18,7 @@ public:
     bool loadAudioFile(const string& fileName);
 
     vector<float> getFFTData();
+    FrequencyBands getFrequencyBands() const;
 
     bool startProcessing();
 
