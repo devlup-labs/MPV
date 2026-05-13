@@ -22,7 +22,7 @@ bool AudioProcessor::loadAudioFile(const string& fileName) {
         cerr << "Failed to load audio file: " << fileName << endl;
         return false;
     }
-    fftProcessor = new FFTProcessor(bufferSize);
+    fftProcessor = new FFTProcessor(bufferSize, audioReader->getSampleRate());
     return true;
 }
 
@@ -60,6 +60,14 @@ vector<float> AudioProcessor::getFFTData() {
     fftProcessor->computeFFT(sharedBuffer);
     isBufferReady = false;
     return fftProcessor->getMagnitudes();
+}
+
+FrequencyBands AudioProcessor::getFrequencyBands() const {
+    if (!fftProcessor) {
+        return {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    }
+
+    return fftProcessor->getFrequencyBands();
 }
 
 int AudioProcessor::audioCallback(const void* inputBuffer, void* outputBuffer, unsigned long framesPerBuffer,
