@@ -22,6 +22,15 @@ public:
 
     void cleanup();
 
+    // Frequency bands
+    float getBass() const;
+    float getMid() const;
+    float getTreble() const;
+
+    float getBassAtt() const;
+    float getMidAtt() const;
+    float getTrebleAtt() const;
+
 private:
     size_t bufferSize;
     class AudioFileReader* audioReader;
