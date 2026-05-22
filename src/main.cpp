@@ -4,6 +4,7 @@
 #include "visualizations/BarVisualization.h"
 #include "visualizations/CircularBarVisualization.h"
 #include "visualizations/MountainVisualization.h"
+#include "visualizations/Bar3DVisualization.h"
 
 #include <iostream>
 #include <memory>
@@ -25,6 +26,7 @@ int main() {
     cout << "2. Bar Visualization\n";
     cout << "3. Circular Bar Visualization\n";
     cout << "4. Mountain Visualization\n";
+    cout << "5. 3D Bar Visualization\n";
     cout << "Enter choice: ";
     cin >> choice;
 
@@ -42,6 +44,9 @@ int main() {
             break;
         case 4:
             visualization = make_unique<MountainVisualization>();
+            break;
+        case 5:
+            visualization = make_unique<Bar3DVisualization>();
             break;
         default:
             cout << "Invalid choice. Exiting.\n";
