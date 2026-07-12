@@ -18,6 +18,13 @@ public:
 
     vector<float> getFFTData();
 
+    float getBass() const;
+    float getMid() const;
+    float getTreble() const;
+    float getBassAtt() const;
+    float getMidAtt() const;
+    float getTrebleAtt() const;
+
     bool startProcessing();
 
     void cleanup();
